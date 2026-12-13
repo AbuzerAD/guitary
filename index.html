@@ -57,8 +57,14 @@ header.top{background:#1A1A1A;color:#FFF;padding:10px max(16px,4vw);position:sti
 .bar.lg{height:10px;margin-top:10px}
 .sp p{margin:8px 0 0;font-size:13px;line-height:20px;color:var(--p-text-2)}
 .sp p b{color:var(--p-text);font-weight:650}
-.su{padding:8px 0 4px}
-.suh{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;font-size:13px;font-weight:650;color:var(--p-text-2)}
+.suh{width:100%;display:flex;gap:6px;align-items:center;min-height:36px;padding:4px 8px;border-radius:var(--p-r-200);background:none;box-shadow:none;font-size:13px;line-height:20px;font-weight:650;color:var(--p-text-2);text-align:left}
+.suh:hover{background:var(--p-surface-2);color:var(--p-text)}
+.suh:active{box-shadow:none;background:var(--p-border-2)}
+.suh .chev{width:16px;height:16px;flex:none;transition:transform .15s}
+.su.open .suh .chev{transform:rotate(90deg)}
+.suh .suc{margin-left:auto}
+.su{padding:4px 0}
+@media(prefers-reduced-motion:reduce){.suh .chev{transition:none}}
 .suc{font-size:12px;font-weight:550;background:var(--p-surface-2);box-shadow:inset 0 0 0 1px var(--p-border);border-radius:var(--p-r-200);padding:0 6px;line-height:20px}
 .suc.all{background:var(--p-success-bg);box-shadow:none;color:var(--p-success-text)}
 .side ol{list-style:none;margin:2px 0 0;padding:0}
@@ -568,8 +574,11 @@ function side(inMain){
  const n=P.done.length,T=LS.length,pct=Math.round(n/T*100),units=[...new Set(LS.map(l=>l.u))],nx=LS.findIndex((_,i)=>!P.done.includes(i));
  return `<nav class="side${inMain?' inmain':''}" aria-label="Lessons"><div class="sp"><div class="spt"><b>Your progress</b><span>${n} of ${T} lessons</span></div><div class="bar lg" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="${T}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><p>${pct}% complete${nx>=0?` · Next up: <b>${LS[nx].t}</b>`:' · Course finished!'}</p></div>`
  +units.map(u=>{const ids=LS.map((l,i)=>l.u===u?i:-1).filter(i=>i>=0),dn=ids.filter(i=>P.done.includes(i)).length;
-  return `<div class="su"><div class="suh"><span>${u}</span><span class="suc ${dn===ids.length?'all':''}">${dn}/${ids.length}</span></div><ol>${ids.map(i=>{const d=P.done.includes(i),c=i===P.li;
+  if(P.li!==sideLi&&ids.includes(P.li))openUnits[u]=true;
+  const open=openUnits[u]??ids.includes(P.li),key=u.replace(/\W+/g,'-').toLowerCase()+(inMain?'-m':'');
+  return `<div class="su${open?' open':''}"><button type="button" class="suh" data-a="unit" data-v="${u}" aria-expanded="${open}" aria-controls="su-${key}"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sun">${u}</span><span class="suc ${dn===ids.length?'all':''}">${dn}/${ids.length}<span class="sr"> lessons done</span></span></button><ol id="su-${key}"${open?'':' hidden'}>${ids.map(i=>{const d=P.done.includes(i),c=i===P.li;
    return `<li><button data-a="go" data-v="${i}" class="${c?'cur':''}" ${c?'aria-current="step"':''}><span class="ic ${d?'d':c?'c':''}" aria-hidden="true">${d?'✓':i+1}</span><span class="tt">${LS[i].t}${d?'<span class="sr"> (done)</span>':''}</span></button></li>`}).join('')}</ol></div>`}).join('')+'</nav>'}
+let openUnits=store.get('units',{}),sideLi=-1;
 function mbar(){const n=P.done.length,T=LS.length;return `<button class="mside" data-a="menu" aria-expanded="${view==='menu'}"><span class="mst"><b>${view==='menu'?'Back to lesson':'All lessons'}</b><span>${n} of ${T} done · ${Math.round(n/T*100)}%</span></span><span class="bar"><i style="width:${n/T*100}%"></i></span></button>`}
 function topProg(){const el=document.getElementById('tprog');if(!el)return;const n=P.done.length,T=LS.length,c=2*Math.PI*9;
  el.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="#36B37E" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-n/T)).toFixed(2)}" transform="rotate(-90 12 12)"/></svg><span>${n}/${T}<span class="tl"> lessons done</span></span>`;
@@ -586,7 +595,7 @@ function render(){
    main=`<p class="unit">${L.u} · Lesson ${P.li+1} of ${LS.length}</p><div class="card"><p class="big" aria-hidden="true">✓</p><h1>Lesson complete!</h1><p><b>What you learned:</b> ${L.sum}</p>${last?'<p>You finished the whole course. Now use it with the songs you play by ear: find the key, then the chords.</p>':''}</div><div class="nav"><button data-a="back">Back</button>${last?'':`<button class="primary" data-a="nextlesson">Next lesson: ${LS[P.li+1].t}</button>`}</div>`}
   else{const st=step(),b=body(st),N=L.steps.length;
    main=`<p class="unit">${L.u} · Lesson ${P.li+1} of ${LS.length}</p><h1>${L.t}</h1><div class="stepbar"><div class="sbl"><span>Step ${P.si+1} of ${N}</span><span>${Math.round(P.si/N*100)}% of this lesson</span></div><div class="dots" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${P.si}">${L.steps.map((_,i)=>`<i class="${i<P.si?'d':i===P.si?'c':''}"></i>`).join('')}</div></div><div class="card">${b.h}</div><div class="nav"><button data-a="back" ${P.li===0&&P.si===0?'disabled':''}>Back</button><button class="primary" data-a="next" ${b.ok?'':'disabled'}>Next</button></div>`}}
- app.innerHTML=`<div class="lwrap">${side(false)}<main class="lmain">${mbar()}${main}</main></div>`;
+ app.innerHTML=`<div class="lwrap">${side(false)}<main class="lmain">${mbar()}${main}</main></div>`;sideLi=P.li;store.set('units',openUnits);
  const sb=app.querySelector('.side:not(.inmain)'),cu=sb&&sb.querySelector('.cur');
  if(sb&&cu&&sb.offsetParent){const top=cu.offsetTop;if(top<sb.scrollTop+60||top>sb.scrollTop+sb.clientHeight-60)sb.scrollTop=top-sb.clientHeight/2}}
 
@@ -595,6 +604,8 @@ window.addEventListener('gt-progress',e=>{const d=e.detail;P=(d&&LS[d.li])?{li:d
 $('#app').addEventListener('click',e=>{
  const btn=e.target.closest('button[data-a]');if(!btn||btn.disabled)return;
  const a=btn.dataset.a,v=+btn.dataset.v,st=view==='step'&&LS[P.li].steps[P.si];
+ if(a==='unit'){const u=btn.dataset.v,open=btn.getAttribute('aria-expanded')!=='true';openUnits[u]=open;store.set('units',openUnits);
+  document.querySelectorAll('#app .suh').forEach(b=>{if(b.dataset.v!==u)return;b.setAttribute('aria-expanded',open);b.parentElement.classList.toggle('open',open);b.nextElementSibling.hidden=!open});return}
  if(a==='menu'){view=view==='menu'?'step':'menu';render();scrollTo(0,0);return}
  if(a==='go'){view='step';go(()=>{P.li=v;P.si=0});return}
  if(a==='next'){go(()=>P.si++);return}
