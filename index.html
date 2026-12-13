@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guitary</title>
-<meta name="claude:search" content="Guitary is a step-by-step guitar theory course for people who play by ear, with a left sidebar that tracks lesson progress, plus a music theory key explorer and practice tools: a clickable fretboard, note quiz, scales, chords, ear training, a metronome and a listen mode that names the note you play. Each screen teaches one small idea in simple English, then gives a task to play on a real guitar, which the app checks by listening through the microphone on a computer. Covers note names, the fretboard, scales, chords, major and minor, and chords in a key. Styled with the Shopify Polaris design system: white cards on a light grey page, dark buttons and a slim progress bar, with a small guitar neck diagram and music staff.">
+<meta name="claude:search" content="Guitary is a step-by-step guitar theory course for people who play by ear, with a left sidebar that tracks lesson progress, plus a music theory key explorer and practice tools: a clickable fretboard, note quiz, scales, chords, ear training, a metronome and a listen mode that names the note you play. Each screen teaches one small idea in simple English, lessons unlock one by one, and each unit ends with a test to pass, then gives a task to play on a real guitar, which the app checks by listening through the microphone on a computer. Covers note names, the fretboard, scales, chords, major and minor, and chords in a key. Styled with the Shopify Polaris design system: white cards on a light grey page, dark buttons and a slim progress bar, with a small guitar neck diagram and music staff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Sora:wght@700&display=swap" rel="stylesheet">
@@ -272,6 +272,38 @@ body.authed #gate{display:none}
 .upop button{width:100%}
 .sync{font-size:12px;color:var(--p-text-2)}
 @media(max-width:620px){.tprog{margin-left:auto}}
+/* ---- course: milestones, locked items, unit tests ---- */
+.ms{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0 10px;padding:0}
+.ms li{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;text-align:center;min-width:0}
+.ms li::before{content:'';position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--p-border)}
+.ms li:first-child::before{display:none}
+.ms li.d::before,.ms li.c::before{background:var(--p-success)}
+.mn{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p-surface-2);color:var(--p-text-off);font-size:12px;font-weight:700}
+.mn svg{width:12px;height:12px}
+.ms .d .mn{background:var(--p-success);color:#FFF}
+.ms .c .mn{background:var(--p-surface);color:var(--p-link);box-shadow:inset 0 0 0 2px var(--p-link)}
+.ml{font-size:10px;line-height:12px;font-weight:550;color:var(--p-text-2);overflow-wrap:anywhere}
+.ms li:not(.d):not(.c) .ml{color:var(--p-text-off)}
+.side .tt{display:flex;flex-direction:column;min-width:0}
+.side .tt small{font-size:12px;line-height:16px;font-weight:450;color:var(--p-text-2);margin-top:1px}
+.side li button{align-items:flex-start}
+.side li button .ic,.lki .ic{margin-top:1px}
+.lki{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:var(--p-r-200);cursor:not-allowed}
+.lki .tn{color:var(--p-text-2);font-size:14px;line-height:20px}
+.lki small{color:var(--p-text-off)!important}
+.ic.lk{background:var(--p-surface-2);box-shadow:none;color:var(--p-text-off)}
+.ic.lk svg,.ulk svg{width:11px;height:11px;display:block}
+.ic.t{border-radius:6px}
+.ic.d.t{background:#E8A317}
+.side li button.tst .tn{font-weight:650}
+.ulk{color:var(--p-text-off);display:grid;place-items:center}
+.su.locked .sun{color:var(--p-text-off)}
+.tbadge{display:inline-block;font-size:12px;font-weight:650;line-height:20px;padding:0 8px;border-radius:var(--p-r-200);background:var(--p-info-bg);color:#00527C;margin:0 0 12px!important}
+.tbadge.ok{background:var(--p-success-bg);color:var(--p-success-text)}
+.tcov{margin:0;padding-left:20px;color:var(--p-text-2);font-size:15px}
+.tcov li{margin:2px 0}
+.dots i.x{background:var(--p-critical)}
+#app .big.bad{background:var(--p-critical-bg);color:var(--p-critical)}
 /* ---- music theory tab ---- */
 #theory{--t:#5B4CDB;--t-soft:#ECE9FF;--t-ink:#2E2580}
 #theory .scroll{overflow-x:auto}
@@ -673,7 +705,7 @@ const mic={on:false,err:'',hist:[],gap:true,quiet:0,cur:null,last:null,
 const match=(a,b)=>a===b||Math.abs(a-b)===12;
 
 /* ---------- state ---------- */
-let P=store.get('p',{li:0,si:0,done:[]});if(!LS[P.li])P={li:0,si:0,done:[]};
+let P=store.get('p',{li:0,si:0,done:[],tests:{}});if(!LS[P.li])P={li:0,si:0,done:[],tests:{}};if(!P.tests||typeof P.tests!=='object')P.tests={};
 let S={},view='step';
 const save=()=>{store.set('p',P);if(window.guitaryCloud)window.guitaryCloud.save(P)};
 const step=()=>LS[P.li].steps[P.si];
@@ -710,47 +742,111 @@ function body(st){
  if(st.k==='ear'){const done=S.r>=st.n;
   return{h:`<p class="q">${st.q}</p><p>Correct: <b>${S.r} of ${st.n}</b></p>${done?'<p class="msg okm">✓ Well done! Your ear can hear the difference.</p>':`<div class="row"><button class="primary" data-a="earplay">${S.cur?'▶ Play again':'▶ Play a chord'}</button></div><div class="opts">${st.pool.map((p,i)=>`<button data-a="ear" data-v="${i}" class="${S.bad.includes(i)?'bad':''}" ${S.cur?'':'disabled'}>${p.l}</button>`).join('')}</div><p class="msg" id="msg" aria-live="polite">${S.msg}</p>`}`,ok:done}}
 }
+/* ---------- course structure: descriptions, locking, milestones, unit tests ---------- */
+const DESC=['Learn the 12 note names and where the sharps are.','See how each fret moves you one note up.','Find every natural note on the low E string.','Find every natural note on the A string.','Play one note in two places, and tune by ear.',
+ 'Learn the 5 lines and 4 spaces of written music.','Read E, F, G and A, and play them.','Read B, C, D, E and F, and play them.','Read low C and D on the short extra lines.','Count quarter, half, whole and eighth notes.',
+ 'Play your first song from written music.','Read a song with six different notes.','Play dotted and eighth notes in a famous melody.','Read a longer song with a jump down to low C.',
+ 'Measure steps with 1 and 2 frets.','Build the C major scale with W W H W W W H.','Use the same recipe from G and meet F♯.','Build chords from notes 1, 3 and 5.','Hear and see the one note that changes.','Learn the 7 chords that belong to a key.','Find a song’s home note and its chords.'];
+LS.forEach((l,i)=>{l.d=DESC[i]||''});
+const UNITS=[...new Set(LS.map(l=>l.u))],ULS=u=>LS.map((l,i)=>l.u===u?i:-1).filter(i=>i>=0);
+const SEQ=[];UNITS.forEach(u=>{ULS(u).forEach(i=>SEQ.push('l'+i));SEQ.push('t'+u)});
+const TN=8,PASS=.8,need=n=>Math.ceil(n*PASS);
+const LOCK='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="currentColor"/><path d="M5.5 7V5.3a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const isDone=k=>k[0]==='l'?P.done.includes(+k.slice(1)):!!(P.tests&&P.tests[k.slice(1)]&&P.tests[k.slice(1)].passed);
+const curK=()=>SEQ.find(k=>!isDone(k))||null;
+const isOpen=k=>{const c=curK();return c===null||isDone(k)||SEQ.indexOf(k)<=SEQ.indexOf(c)};
+const kTitle=k=>k[0]==='l'?LS[+k.slice(1)].t:'Unit test: '+k.slice(1);
+let testU=null,TS=null;
+function openKey(k){if(!k)return;if(k[0]==='l'){view='step';P.li=+k.slice(1);P.si=0}else{view='test';testU=k.slice(1);TS=null}}
+function normalize(){if(!P.tests||typeof P.tests!=='object')P.tests={};if(view==='test'?!isOpen('t'+testU):!isOpen('l'+P.li)){const c=curK();if(c)openKey(c)}}
+const viewK=()=>view==='test'?'t'+testU:'l'+P.li;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const SNAME=['thinnest (high e)','B','G','D','A','thickest (low E)'];
+const EXTRA={
+ 'Notes':[{q:'How many different notes are there in music?',o:['7','12','10'],a:1},{q:'Which pair of notes has no sharp between them?',o:['C and D','E and F','G and A'],a:1},{q:'Moving up one fret raises the note by…',o:['A half step','A whole step','An octave'],a:0},{q:'Fret 12 plays…',o:['The open string’s note, an octave higher','A sharp note','The next string’s open note'],a:0}],
+ 'Reading music':[{q:'The notes on the lines, from the bottom up, are…',o:['E G B D F','F A C E','C D E F G'],a:0},{q:'The notes in the spaces spell…',o:['FACE','EGBDF','CAGE'],a:0},{q:'An empty note with no stem (a whole note) lasts…',o:['1 beat','2 beats','4 beats'],a:2}],
+ 'Play songs':[{q:'How many beats does this note last?',h:'C5h',o:['1 beat','2 beats','4 beats'],a:1},{q:'How many beats does this note last?',h:'C5w',o:['1 beat','2 beats','4 beats'],a:2},{q:'How many beats does this dotted note last?',h:'G4h.',o:['2 beats','3 beats','4 beats'],a:1},{q:'How long do these two notes last together?',h:'C5e C5e',o:['Half a beat','1 beat','2 beats'],a:1},{q:'How many beats does this note last?',h:'C5q',o:['1 beat','2 beats','Half a beat'],a:0}],
+ 'Scales':[{q:'The major scale step pattern is…',o:['W W H W W W H','W H W W H W W','H W W W H W W'],a:0},{q:'How many frets is a whole step?',o:['1','2','3'],a:1},{q:'What is the 4th note of the C major scale?',o:['E','F','G'],a:1},{q:'Which note is sharp in the G major scale?',o:['F♯','C♯','G♯'],a:0}],
+ 'Chords':[{q:'Which notes of the scale make a chord?',o:['1, 3 and 5','1, 2 and 3','1, 4 and 5'],a:0},{q:'What are the notes of A minor?',o:['A C E','A C♯ E','A B C'],a:0},{q:'What are the notes of D major?',o:['D F♯ A','D F A','D E F♯'],a:0},{q:'To turn a major chord into minor, the 3rd moves…',o:['Down 1 fret','Up 1 fret','Down 2 frets'],a:0},{q:'Minor chords usually sound…',o:['Happy','Sad','Exactly like major'],a:1}],
+ 'Keys':[{q:'In the key of G, which chord is V?',o:['D','C','Em'],a:0},{q:'In the key of C, which chord is ii?',o:['Dm','Em','F'],a:0},{q:'In a major key, which chords are minor?',o:['ii, iii and vi','I, IV and V','Only vi'],a:0},{q:'The note that feels like home in a song is its…',o:['Key','Tempo','Bar'],a:0},{q:'A song uses D, G, A and Bm. What is the key?',o:['D','G','A'],a:0}]
+};
+function pool(u){const out=[];
+ ULS(u).forEach(i=>LS[i].steps.forEach(st=>{
+  if(st.k==='quiz')out.push({q:st.q,o:st.o,a:st.a});
+  if(st.k==='play'&&st.wn){const others=shuf(LET.split('').filter(l=>l!==st.wn.name[0])).slice(0,2);out.push({q:'Which note is this?',html:staffSVG([st.wn]),o:[st.wn.name,...others],a:0})}
+  else if(st.k==='play'&&st.d&&st.d.dots&&st.d.dots.length===1){const[s,f]=st.d.dots[0],c=shuf([f-2,f-1,f+1,f+2,f+3].filter(x=>x>=0&&x<=12&&x!==f)).slice(0,2),lab=x=>x===0?'Open string':'Fret '+x;
+   out.push({q:`Where do you play ${nm(st.m)} on the ${SNAME[s]} string?`,o:[lab(f),...c.map(lab)],a:0})}
+  if(st.k==='staffq')shuf(st.pool).slice(0,3).forEach(n=>{const others=shuf(LET.split('').filter(l=>l!==n.name[0])).slice(0,2);out.push({q:'Which note is this?',html:staffSVG([n]),o:[n.name,...others],a:0})});
+  if(st.k==='ear')for(let k=0;k<3;k++){const t=rnd(2)?'maj':'min';out.push({q:'Listen. Is this chord major or minor?',play:{c:[[43+rnd(8),t]]},o:['Major','Minor'],a:t==='maj'?0:1,fixed:1})}
+  if(st.k==='song'){const seen=new Set();shuf(st.notes).forEach(n=>{if(seen.has(n.w)||seen.size>=2)return;seen.add(n.w);const q={...n,ty:'q',d:1,dot:false},others=shuf(LET.split('').filter(l=>l!==n.name[0])).slice(0,2);out.push({q:'Which note is this?',html:staffSVG([q]),o:[n.name,...others],a:0})})}
+ }));
+ (EXTRA[u]||[]).forEach(x=>out.push(x.h?{q:x.q,html:staffSVG(song(x.h)),o:x.o,a:x.a}:{q:x.q,o:x.o,a:x.a}));
+ return out}
+function buildTest(u){const cnt={},grp=q=>q.q.startsWith('Where do you play')?'where':q.q,qs=shuf(pool(u)).filter(q=>{const g=grp(q);cnt[g]=(cnt[g]||0)+1;return cnt[g]<=4}).slice(0,TN).map(q=>{if(q.fixed)return q;const idx=shuf(q.o.map((_,k)=>k));return{...q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}});return{u,qs,i:0,ans:[],picked:null}}
+function testMain(){const u=testU,ids=ULS(u),rec=(P.tests&&P.tests[u])||{},N=TN,nd=need(N);
+ const head=`<p class="unit">${u} · Unit test</p><h1>Unit test: ${u}</h1>`;
+ if(!TS||TS.u!==u)return head+`<div class="card"><p class="tbadge ${rec.passed?'ok':''}">${rec.passed?'✓ Passed':'Milestone '+(UNITS.indexOf(u)+1)+' of '+UNITS.length}</p><p>${N} questions about this unit. Answer at least <b>${nd} of ${N}</b> correctly (80%) to pass${UNITS.indexOf(u)<UNITS.length-1?' and unlock the next unit':''}.</p>${rec.best!=null?`<p class="muted">Your best score: ${rec.best} of ${rec.n||N}</p>`:''}<p class="muted" style="margin-bottom:6px">This test covers:</p><ul class="tcov">${ids.map(i=>`<li>${LS[i].t}</li>`).join('')}</ul></div><div class="nav"><span></span><button class="primary" data-a="tstart">${rec.best!=null?'Take the test again':'Start the test'}</button></div>`;
+ const Q=TS.qs,n=Q.length;
+ if(TS.i>=n){const sc=TS.ans.filter(Boolean).length,ok=sc>=need(n),last=UNITS.indexOf(u)===UNITS.length-1,nx=SEQ[SEQ.indexOf('t'+u)+1];
+  return head+`<div class="card"><p class="big${ok?'':' bad'}" aria-hidden="true">${ok?'✓':'✗'}</p><h1>${ok?'You passed!':'Not yet'}</h1><p>You got <b>${sc} of ${n}</b> correct. ${ok?(last?'You finished every unit of the course!':'The next unit is unlocked.'):`You need ${need(n)} to pass.`}</p>${ok?'':'<p class="muted">Go back over the lessons in this unit, then try again. New questions are picked each time.</p>'}</div><div class="nav">${ok?'<span></span>':`<button data-a="openitem" data-v="l${ids[0]}">Review lessons</button>`}${ok?(nx?`<button class="primary" data-a="openitem" data-v="${nx}">Next: ${kTitle(nx)}</button>`:''):'<button class="primary" data-a="tstart">Try again</button>'}</div>`}
+ const q=Q[TS.i],ans=TS.picked!==null,right=TS.ans.filter(Boolean).length;
+ return head+`<div class="stepbar"><div class="sbl"><span>Question ${TS.i+1} of ${n}</span><span>${right} correct · need ${need(n)}</span></div><div class="dots" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${TS.i}">${Q.map((_,k)=>`<i class="${k<TS.ans.length?(TS.ans[k]?'d':'x'):k===TS.i?'c':''}"></i>`).join('')}</div></div>
+ <div class="card"><p class="q">${q.q}</p>${q.html||''}${q.play?'<div class="row"><button data-a="tplay">▶ Play the sound</button></div>':''}<div class="opts">${q.o.map((o,k)=>`<button data-a="tans" data-v="${k}" class="${ans&&k===q.a?'good':''} ${ans&&k===TS.picked&&k!==q.a?'bad':''}" ${ans?'disabled':''}>${o}</button>`).join('')}</div><p class="msg ${ans&&TS.picked===q.a?'okm':''}" aria-live="polite">${ans?(TS.picked===q.a?'✓ Correct!':`Not quite. The answer is <b>${q.o[q.a]}</b>.`):''}</p></div>
+ <div class="nav"><span></span><button class="primary" data-a="tnext" ${ans?'':'disabled'}>${TS.i===n-1?'See my result':'Next question'}</button></div>`}
+function finishTest(){const u=TS.u,n=TS.qs.length,sc=TS.ans.filter(Boolean).length,prev=P.tests[u]||{};P.tests[u]={passed:!!prev.passed||sc>=need(n),best:Math.max(prev.best||0,sc),n};save();topProg()}
+
 function side(inMain){
- const n=P.done.length,T=LS.length,pct=Math.round(n/T*100),units=[...new Set(LS.map(l=>l.u))],nx=LS.findIndex((_,i)=>!P.done.includes(i));
- return `<nav class="side${inMain?' inmain':''}" aria-label="Lessons"><div class="sp"><div class="spt"><b>Your progress</b><span>${n} of ${T} lessons</span></div><div class="bar lg" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="${T}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><p>${pct}% complete${nx>=0?` · Next up: <b>${LS[nx].t}</b>`:' · Course finished!'}</p></div>`
- +units.map(u=>{const ids=LS.map((l,i)=>l.u===u?i:-1).filter(i=>i>=0),dn=ids.filter(i=>P.done.includes(i)).length;
-  if(P.li!==sideLi&&ids.includes(P.li))openUnits[u]=true;
-  const open=openUnits[u]??ids.includes(P.li),key=u.replace(/\W+/g,'-').toLowerCase()+(inMain?'-m':'');
-  return `<div class="su${open?' open':''}"><button type="button" class="suh" data-a="unit" data-v="${u}" aria-expanded="${open}" aria-controls="su-${key}"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sun">${u}</span><span class="suc ${dn===ids.length?'all':''}">${dn}/${ids.length}<span class="sr"> lessons done</span></span></button><ol id="su-${key}"${open?'':' hidden'}>${ids.map(i=>{const d=P.done.includes(i),c=i===P.li;
-   return `<li><button data-a="go" data-v="${i}" class="${c?'cur':''}" ${c?'aria-current="step"':''}><span class="ic ${d?'d':c?'c':''}" aria-hidden="true">${d?'✓':i+1}</span><span class="tt">${LS[i].t}${d?'<span class="sr"> (done)</span>':''}</span></button></li>`}).join('')}</ol></div>`}).join('')+'</nav>'}
-let openUnits=store.get('units',{}),sideLi=-1;
-function mbar(){const n=P.done.length,T=LS.length;return `<button class="mside" data-a="menu" aria-expanded="${view==='menu'}"><span class="mst"><b>${view==='menu'?'Back to lesson':'All lessons'}</b><span>${n} of ${T} done · ${Math.round(n/T*100)}%</span></span><span class="bar"><i style="width:${n/T*100}%"></i></span></button>`}
-function topProg(){const el=document.getElementById('tprog');if(!el)return;const n=P.done.length,T=LS.length,c=2*Math.PI*9;
- el.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="#36B37E" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-n/T)).toFixed(2)}" transform="rotate(-90 12 12)"/></svg><span>${n}/${T}<span class="tl"> lessons done</span></span>`;
- el.setAttribute('aria-label',`Course progress: ${n} of ${T} lessons done`)}
+ const T=SEQ.length,n=SEQ.filter(isDone).length,pct=Math.round(n/T*100),c=curK(),vk=viewK();
+ const ms=`<ol class="ms" aria-label="Milestones">${UNITS.map((u,k)=>{const passed=isDone('t'+u),cur=!passed&&isOpen('l'+ULS(u)[0]);return `<li class="${passed?'d':cur?'c':''}"><span class="mn">${passed?'✓':cur?k+1:LOCK}</span><span class="ml">${u}</span><span class="sr">${passed?' (passed)':cur?' (in progress)':' (locked)'}</span></li>`}).join('')}</ol>`;
+ return `<nav class="side${inMain?' inmain':''}" aria-label="Lessons"><div class="sp"><div class="spt"><b>Your progress</b><span>${n} of ${T} steps</span></div>${ms}<div class="bar lg" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="${T}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div><p>${pct}% complete${c?` · Next up: <b>${kTitle(c)}</b>`:' · Course finished!'}</p></div>`
+ +UNITS.map(u=>{const ids=ULS(u),keys=[...ids.map(i=>'l'+i),'t'+u],dn=keys.filter(isDone).length;
+  if(vk!==sideLi&&keys.includes(vk))openUnits[u]=true;
+  const open=openUnits[u]??keys.includes(vk),key=u.replace(/\W+/g,'-').toLowerCase()+(inMain?'-m':''),allLocked=!isOpen(keys[0]);
+  const item=k=>{const isT=k[0]==='t',i=+k.slice(1),d=isDone(k),o=isOpen(k),v=k===vk,rec=isT?(P.tests[u]||{}):null,
+    t=isT?'Unit test':LS[i].t,desc=isT?(d?`Passed · best ${rec.best} of ${rec.n||TN}`:`${TN} questions · pass with 80% to unlock the next unit`):LS[i].d,
+    icon=d?(isT?'★':'✓'):o?(isT?'T':i+1):LOCK;
+   if(!o)return `<li><div class="lki" aria-disabled="true" title="Finish the step before this to unlock it"><span class="ic lk" aria-hidden="true">${icon}</span><span class="tt"><span class="tn">${t}</span><small>${desc}</small></span><span class="sr"> (locked)</span></div></li>`;
+   return `<li><button ${isT?`data-a="test" data-v="${u}"`:`data-a="go" data-v="${i}"`} class="${v?'cur':''}${isT?' tst':''}" ${v?'aria-current="step"':''}><span class="ic ${d?'d':'c'}${isT?' t':''}" aria-hidden="true">${icon}</span><span class="tt"><span class="tn">${t}</span>${!d||isT?`<small>${desc}</small>`:''}${d?'<span class="sr"> (done)</span>':''}</span></button></li>`};
+  return `<div class="su${open?' open':''}${allLocked?' locked':''}"><button type="button" class="suh" data-a="unit" data-v="${u}" aria-expanded="${open}" aria-controls="su-${key}"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sun">${u}</span>${allLocked?`<span class="ulk" aria-hidden="true">${LOCK}</span>`:''}<span class="suc ${dn===keys.length?'all':''}">${dn}/${keys.length}<span class="sr"> done</span></span></button><ol id="su-${key}"${open?'':' hidden'}>${keys.map(item).join('')}</ol></div>`}).join('')+'</nav>'}
+let openUnits=store.get('units',{}),sideLi=null;
+function mbar(){const n=SEQ.filter(isDone).length,T=SEQ.length;return `<button class="mside" data-a="menu" aria-expanded="${view==='menu'}"><span class="mst"><b>${view==='menu'?'Back to lesson':'All lessons'}</b><span>${n} of ${T} steps · ${Math.round(n/T*100)}%</span></span><span class="bar"><i style="width:${n/T*100}%"></i></span></button>`}
+function topProg(){const el=document.getElementById('tprog');if(!el)return;const n=SEQ.filter(isDone).length,T=SEQ.length,c=2*Math.PI*9;
+ el.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="#36B37E" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-n/T)).toFixed(2)}" transform="rotate(-90 12 12)"/></svg><span>${n}/${T}<span class="tl"> steps done</span></span>`;
+ el.setAttribute('aria-label',`Course progress: ${n} of ${T} steps done`)}
 function render(){
- const app=$('#app');topProg();
+ const app=$('#app');normalize();topProg();
  if(view==='menu'&&matchMedia('(min-width:901px)').matches)view='step';
  let main;
  if(view==='menu')main=`<h1 class="mh">All lessons</h1>${side(true)}`;
+ else if(view==='test')main=testMain();
  else{const L=LS[P.li];
   if(P.si>=L.steps.length){
    if(!P.done.includes(P.li)){P.done.push(P.li);save();topProg()}
-   const last=P.li===LS.length-1;
-   main=`<p class="unit">${L.u} · Lesson ${P.li+1} of ${LS.length}</p><div class="card"><p class="big" aria-hidden="true">✓</p><h1>Lesson complete!</h1><p><b>What you learned:</b> ${L.sum}</p>${last?'<p>You finished the whole course. Now use it with the songs you play by ear: find the key, then the chords.</p>':''}</div><div class="nav"><button data-a="back">Back</button>${last?'':`<button class="primary" data-a="nextlesson">Next lesson: ${LS[P.li+1].t}</button>`}</div>`}
+   const nx=SEQ[SEQ.indexOf('l'+P.li)+1];
+   main=`<p class="unit">${L.u} · Lesson ${P.li+1} of ${LS.length}</p><div class="card"><p class="big" aria-hidden="true">✓</p><h1>Lesson complete!</h1><p><b>What you learned:</b> ${L.sum}</p>${nx&&nx[0]==='t'?`<p>That was the last lesson of <b>${L.u}</b>. Pass the unit test to reach the next milestone.</p>`:''}</div><div class="nav"><button data-a="back">Back</button>${nx?`<button class="primary" data-a="openitem" data-v="${nx}">Next: ${kTitle(nx)}</button>`:''}</div>`}
   else{const st=step(),b=body(st),N=L.steps.length;
    main=`<p class="unit">${L.u} · Lesson ${P.li+1} of ${LS.length}</p><h1>${L.t}</h1><div class="stepbar"><div class="sbl"><span>Step ${P.si+1} of ${N}</span><span>${Math.round(P.si/N*100)}% of this lesson</span></div><div class="dots" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${P.si}">${L.steps.map((_,i)=>`<i class="${i<P.si?'d':i===P.si?'c':''}"></i>`).join('')}</div></div><div class="card">${b.h}</div><div class="nav"><button data-a="back" ${P.li===0&&P.si===0?'disabled':''}>Back</button><button class="primary" data-a="next" ${b.ok?'':'disabled'}>Next</button></div>`}}
- app.innerHTML=`<div class="lwrap">${side(false)}<main class="lmain">${mbar()}${main}</main></div>`;sideLi=P.li;store.set('units',openUnits);
+ app.innerHTML=`<div class="lwrap">${side(false)}<main class="lmain">${mbar()}${main}</main></div>`;sideLi=viewK();store.set('units',openUnits);
  const sb=app.querySelector('.side:not(.inmain)'),cu=sb&&sb.querySelector('.cur');
  if(sb&&cu&&sb.offsetParent){const top=cu.offsetTop;if(top<sb.scrollTop+60||top>sb.scrollTop+sb.clientHeight-60)sb.scrollTop=top-sb.clientHeight/2}}
 
 function go(fn){fn();fresh();save();render();scrollTo(0,0)}
-window.addEventListener('gt-progress',e=>{const d=e.detail;P=(d&&LS[d.li])?{li:d.li,si:Math.max(0,d.si|0),done:Array.isArray(d.done)?d.done.filter(i=>LS[i]):[]}:{li:0,si:0,done:[]};if(P.si>LS[P.li].steps.length)P.si=0;store.set('p',P);view='step';fresh();render()});
+window.addEventListener('gt-progress',e=>{const d=e.detail;P=(d&&LS[d.li])?{li:d.li,si:Math.max(0,d.si|0),done:Array.isArray(d.done)?d.done.filter(i=>LS[i]):[],tests:(d.tests&&typeof d.tests==='object')?d.tests:{}}:{li:0,si:0,done:[],tests:{}};if(P.si>LS[P.li].steps.length)P.si=0;store.set('p',P);view='step';fresh();render()});
 $('#app').addEventListener('click',e=>{
  const btn=e.target.closest('button[data-a]');if(!btn||btn.disabled)return;
  const a=btn.dataset.a,v=+btn.dataset.v,st=view==='step'&&LS[P.li].steps[P.si];
  if(a==='unit'){const u=btn.dataset.v,open=btn.getAttribute('aria-expanded')!=='true';openUnits[u]=open;store.set('units',openUnits);
   document.querySelectorAll('#app .suh').forEach(b=>{if(b.dataset.v!==u)return;b.setAttribute('aria-expanded',open);b.parentElement.classList.toggle('open',open);b.nextElementSibling.hidden=!open});return}
  if(a==='menu'){view=view==='menu'?'step':'menu';render();scrollTo(0,0);return}
- if(a==='go'){view='step';go(()=>{P.li=v;P.si=0});return}
+ if(a==='go'){if(!isOpen('l'+v))return;view='step';go(()=>{P.li=v;P.si=0});return}
+ if(a==='test'){const u=btn.dataset.v;if(!isOpen('t'+u))return;view='test';testU=u;TS=null;render();scrollTo(0,0);return}
+ if(a==='openitem'){const k=btn.dataset.v;if(!isOpen(k))return;openKey(k);fresh();save();render();scrollTo(0,0);return}
+ if(a==='tstart'){TS=buildTest(testU);render();scrollTo(0,0);return}
+ if(a==='tplay'){const q=TS&&TS.qs[TS.i];if(q&&q.play)hear(q.play);return}
+ if(a==='tans'){if(!TS||TS.picked!==null)return;const q=TS.qs[TS.i];TS.picked=v;TS.ans.push(v===q.a);render();return}
+ if(a==='tnext'){if(!TS||TS.picked===null)return;TS.i++;TS.picked=null;if(TS.i>=TS.qs.length)finishTest();render();scrollTo(0,0);return}
  if(a==='next'){go(()=>P.si++);return}
- if(a==='nextlesson'){go(()=>{P.li++;P.si=0});return}
- if(a==='back'){go(()=>{if(P.si>0)P.si--;else if(P.li>0){P.li--;P.si=LS[P.li].steps.length-1}});return}
+ if(a==='back'){if(view==='test'){openKey('l'+ULS(testU).slice(-1)[0]);fresh();render();return}go(()=>{if(P.si>0)P.si--;else if(P.li>0){P.li--;P.si=LS[P.li].steps.length-1}});return}
  if(a==='hear'){hear(hearList(st)[v]);return}
  if(a==='mic'){mic.start();return}
  if(a==='show'){S.show=true;render();return}
@@ -1390,7 +1486,7 @@ if(!cfg){
     const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
     let uid=null,timer=null;
     window.guitaryCloud={save(p){if(!uid)return;clearTimeout(timer);$('usync').textContent='Saving…';
-      timer=setTimeout(()=>F.setDoc(F.doc(db,'users',uid),{progress:{li:p.li,si:p.si,done:p.done},updatedAt:F.serverTimestamp()},{merge:true})
+      timer=setTimeout(()=>F.setDoc(F.doc(db,'users',uid),{progress:{li:p.li,si:p.si,done:p.done,tests:p.tests||{}},updatedAt:F.serverTimestamp()},{merge:true})
         .then(()=>{$('usync').textContent='Progress saved to your account'}).catch(()=>{$('usync').textContent='Could not save. Will retry on your next step.'}),700)}};
     const provider=new A.GoogleAuthProvider();
     gsign.addEventListener('click',async()=>{gerr.textContent='';gsign.disabled=true;
