@@ -276,42 +276,47 @@ body.authed #gate{display:none}
 #theory{--t:#5B4CDB;--t-soft:#ECE9FF;--t-ink:#2E2580}
 #theory .scroll{overflow-x:auto}
 .tkeys{background:var(--p-surface);border-bottom:1px solid var(--p-border)}
-.tkin{max-width:1240px;margin:0 auto;padding:8px max(16px,4vw);display:grid;gap:6px}
-.tkrow{display:flex;align-items:center;gap:10px;min-width:0}
-.tkrow>span{flex:none;width:86px;font-size:12px;line-height:16px;font-weight:650;color:var(--p-text-2)}
-.tkl{display:flex;gap:6px;overflow-x:auto;padding:2px}
-#theory .tkb{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;font-size:12px;font-weight:650;box-shadow:inset 0 0 0 1.5px var(--p-border-hover);background:var(--p-surface)}
-#theory .tkb.mi{background:#303030;color:#FFF;box-shadow:none}
-#theory .tkb[aria-pressed=true]{background:var(--t);color:#FFF;box-shadow:none}
-.tband{background:var(--t);color:#FFF}
-.tbin{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(16px,4vw);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.tbt{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
-.tbt h1{font:800 clamp(44px,7vw,80px)/.95 var(--p-font);letter-spacing:-2px;margin:0;text-transform:uppercase}
-.tbt small{font:650 15px var(--p-font);letter-spacing:.5px;padding-bottom:6px;opacity:.9}
-#theory .tbtn{min-height:36px;border-radius:999px;background:transparent;color:#FFF;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);font-size:13px;padding:0 14px;margin-bottom:6px}
-#theory .tbtn:hover{background:rgba(255,255,255,.12)}
-.tdia{display:flex;flex-wrap:wrap;gap:8px}
-#theory .tdc{width:60px;height:60px;min-height:60px;padding:0;border-radius:50%;background:transparent;color:#FFF;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-#theory .tdc:hover,#theory .tdc.on{background:#FFF;color:var(--t)}
-.tdc b{font-size:17px;font-weight:700}
-.tdc small,.tci small,.trn{font:italic 12px/1.2 Georgia,'Times New Roman',serif}
+.tkin{max-width:1240px;margin:0 auto;padding:10px max(16px,4vw);display:flex;gap:12px;align-items:center;min-width:0}
+#theory .tmm{flex:none}
+.tkl{display:flex;gap:4px;overflow-x:auto;padding:2px;min-width:0}
+#theory .tkb{flex:none;min-width:44px;height:36px;min-height:36px;padding:0 8px;border-radius:var(--p-r-200);font-size:14px;font-weight:600;background:none;box-shadow:none;color:var(--p-text-2)}
+#theory .tkb span{font-size:12px;opacity:.8}
+#theory .tkb:hover{background:var(--p-surface-2);color:var(--p-text)}
+#theory .tkb[aria-pressed=true]{background:var(--t);color:#FFF}
+.tband{background:var(--t) repeating-linear-gradient(to bottom,transparent 0 17px,rgba(255,255,255,.09) 17px 18px) 0 50%/100% 90px no-repeat;color:#FFF}
+.tbin{max-width:1240px;margin:0 auto;padding:clamp(24px,3.5vw,44px) max(16px,4vw);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}
+.tbe{margin:0;font-size:14px;font-weight:600;opacity:.85}
+.tbl h1{font:800 clamp(44px,6.5vw,76px)/1 var(--p-font);letter-spacing:-2px;margin:2px 0 10px;text-transform:uppercase}
+.tbs{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;font-size:15px;opacity:.95}
+#theory .tlink{min-height:auto;padding:0;background:none;box-shadow:none;color:#FFF;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tba{display:flex;flex-wrap:wrap;gap:8px}
+#theory .tbtn{min-height:40px;border-radius:999px;background:rgba(255,255,255,.14);color:#FFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);font-size:14px;font-weight:600;padding:0 16px}
+#theory .tbtn:hover{background:rgba(255,255,255,.24)}
+.tdia{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#theory .tdc{width:84px;min-height:104px;padding:10px 4px;border-radius:var(--p-r-300);background:rgba(255,255,255,.1);color:#FFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;line-height:1.1}
+#theory .tdc:hover,#theory .tdc.on{background:#FFF;color:var(--t);box-shadow:0 8px 16px -6px rgba(0,0,0,.35)}
+.tdc .tfn{font-size:10px;font-weight:600;opacity:.85;letter-spacing:.1px}
+.tdc b{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.tdc i,.tci small,.trn{font:italic 13px/1.2 Georgia,'Times New Roman',serif}
 .tsub{position:sticky;top:56px;z-index:4;background:var(--p-bg);border-bottom:1px solid var(--p-border)}
 .tsin{max-width:1240px;margin:0 auto;padding:8px max(16px,4vw);display:flex;gap:4px;overflow-x:auto}
 #theory .tsin button{flex:none;min-height:36px;background:none;box-shadow:none;color:var(--p-text-2);font-size:14px;padding:0 12px}
+#theory .tsin button{border-radius:999px}
 #theory .tsin button:hover{background:var(--p-border-2);color:var(--p-text)}
+#theory .tsin button[aria-current]{background:#303030;color:#FFF}
 .tmain{max-width:1240px;margin:0 auto;padding:24px max(16px,4vw) 56px;display:grid;gap:24px}
 .tsec{scroll-margin-top:112px}
 .tchords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:var(--p-r-300);overflow:hidden;box-shadow:var(--p-bevel)}
 .tpan{padding:clamp(16px,2.5vw,24px)}
 .tpan.light{background:var(--p-surface)}
 .tpan.dark{background:#1A1A1A;color:#FFF}
-.tlab{font-size:12px;line-height:16px;font-weight:650;margin:0 0 4px;color:var(--p-text-2)}
+.tlab{font-size:13px;line-height:20px;font-weight:650;margin:0 0 8px;color:var(--p-text-2)}
 .dark .tlab{color:#B5B5B5;text-align:right}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px 12px}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px 12px}
 #theory .tch{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;min-height:auto;background:none;box-shadow:none;border-radius:var(--p-r-300);color:inherit}
 #theory .tch:hover{background:rgba(127,127,127,.08)}
 #theory .tch.on .tcir{background:var(--t);color:#FFF;border-color:var(--t)}
-.tbox{width:100%;max-width:132px;height:auto;display:block}
+.tbox{width:100%;max-width:150px;height:auto;display:block}
 .tbox .fl,.tbox .st{stroke:#8A8A8A;stroke-width:1.2}
 .tbox .nut{stroke:#303030;stroke-width:4}
 .dark .tbox .fl,.dark .tbox .st{stroke:#8A8A8A}
@@ -325,12 +330,12 @@ body.authed #gate{display:none}
 .tbox .opt{fill:#303030;font-size:8px}
 .dark .tbox .opt{fill:#E3E3E3}
 .tbox .frn{text-anchor:start;font-size:10px;font-weight:550;fill:#616161}
-.tcir{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tcir{width:56px;height:56px;border-radius:50%;border:1.5px solid currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .tcir b{font-size:17px;font-weight:700}
 .tcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .tcard{background:var(--p-surface);border-radius:var(--p-r-300);box-shadow:var(--p-bevel);padding:clamp(16px,2.5vw,24px);min-width:0}
-.tcard h2{font:700 22px/28px var(--p-font);margin:0 0 4px}
-.tcard .tk{font-size:12px;font-weight:650;color:var(--p-text-2);margin:0}
+.tcard h2{font:700 24px/30px var(--p-font);letter-spacing:-.3px;margin:2px 0 6px}
+.tcard .tk{font-size:12px;font-weight:650;color:var(--t);margin:0}
 .tcard p.ti{color:var(--p-text-2);font-size:14px;line-height:20px;margin:0 0 12px}
 .tseg{display:inline-flex;gap:2px;padding:2px;border-radius:var(--p-r-200);background:var(--p-border-2)}
 #theory .tseg button{min-height:32px;font-size:13px;padding:0 12px;box-shadow:none;background:none}
@@ -397,9 +402,9 @@ body.authed #gate{display:none}
 #theory .tpg .tplay{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;flex:none;margin-top:5px}
 .tpg .tchips{gap:4px}
 #theory .tpg .tchip{width:42px;height:42px;min-height:42px;border-radius:var(--p-r-200);font-size:13px}
-@media(max-width:1100px){.tcols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.tchords,.tcols{grid-template-columns:minmax(0,1fr)}.dark .tlab{text-align:left}}
-@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr)}.tmode{grid-template-columns:28px minmax(0,1fr)}.tmode .tchips{grid-column:1/-1}.tkrow>span{width:auto;max-width:56px}.tdia{gap:6px}#theory .tdc{width:52px;height:52px;min-height:52px}.tsub{top:56px}}
+@media(max-width:1100px){.tcols{grid-template-columns:minmax(0,1fr)}.tbin{grid-template-columns:minmax(0,1fr)}.tdia{justify-content:start;grid-template-columns:repeat(7,84px)}}
+@media(max-width:900px){.tchords,.tcols{grid-template-columns:minmax(0,1fr)!important}.dark .tlab{text-align:left}}
+@media(max-width:600px){.tdia{grid-template-columns:repeat(4,minmax(0,1fr))}#theory .tdc{width:auto;min-height:92px}.tdc b{font-size:19px}.tkin{flex-wrap:wrap}.tkl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;overflow:visible}#theory .tkb{min-width:0;padding:0}.tgrid{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.trow{grid-template-columns:minmax(0,1fr)}.tmode{grid-template-columns:28px minmax(0,1fr)}.tmode .tchips{grid-column:1/-1}.tsub{top:56px}}
 </style>
 </head>
 <body>
@@ -417,7 +422,7 @@ body.authed #gate{display:none}
 <header class="top"><div class="tin"><a class="logo" href="#lessons" aria-label="Guitary, go to lessons"><svg class="full" viewBox="0 0 317 100" role="img" aria-label="Guitary"><g transform="translate(0 8) scale(.84)"><rect width="100" height="100" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2.4"/><g stroke-linecap="round" fill="none"><line x1="18" y1="30" x2="82" y2="30" stroke="#FFFFFF" stroke-width="3"/><path d="M18 50Q26 36 34 50T50 50T66 50T82 50" stroke="#FFBE0B" stroke-width="5"/><line x1="18" y1="70" x2="82" y2="70" stroke="#FFFFFF" stroke-width="3"/></g></g><text x="100" y="70" font-family="Sora, 'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="58" letter-spacing="-1.5" fill="#FFFFFF">Guitary</text></svg><svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Guitary"><rect x="1.5" y="1.5" width="97" height="97" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="3"/><g stroke-linecap="round" fill="none"><line x1="18" y1="30" x2="82" y2="30" stroke="#FFFFFF" stroke-width="3"/><path d="M18 50Q26 36 34 50T50 50T66 50T82 50" stroke="#FFBE0B" stroke-width="5"/><line x1="18" y1="70" x2="82" y2="70" stroke="#FFFFFF" stroke-width="3"/></g></svg></a><nav id="main-nav" aria-label="Main"><a href="#lessons" data-v="l" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.6C8.4 4.4 5.9 3.9 2.8 4.1v11.2c3.1-.2 5.6.3 7.2 1.5 1.6-1.2 4.1-1.7 7.2-1.5V4.1c-3.1-.2-5.6.3-7.2 1.5zM10 5.6v11.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Lessons</span></a><a href="#practice" data-v="p"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 15.5V4.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.5" cy="13.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="nl-l">Practice tools</span><span class="nl-s">Practice</span></a><a href="#theory" data-v="t"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v4.9M10 12.6v4.9M2.5 10h4.9M12.6 10h4.9" stroke="currentColor" stroke-width="1.6"/></svg><span class="nl-l">Music theory</span><span class="nl-s">Theory</span></a></nav><div id="tprog" class="tprog" title="Course progress"></div><details class="umenu" id="umenu" hidden><summary aria-label="Account"><span class="avatar" id="uav"></span></summary><div class="upop"><b id="uname"></b><span id="umail"></span><span class="sync" id="usync">Progress saved to your account</span><button type="button" id="signout">Sign out</button></div></details></div></header>
 <div id="app"><main><h1>Guitar lessons</h1><p>Loading…</p></main></div>
 <div id="theory" hidden>
-<div class="tkeys"><div class="tkin"><div class="tkrow"><span>Major keys</span><div class="tkl" id="tk-maj" role="group" aria-label="Major keys"></div></div><div class="tkrow"><span>Minor keys</span><div class="tkl" id="tk-min" role="group" aria-label="Minor keys"></div></div></div></div>
+<div class="tkeys"><div class="tkin"><div class="tseg tmm" id="tk-mode" role="group" aria-label="Major or minor"></div><div class="tkl" id="tk-root" role="group" aria-label="Root note"></div></div></div>
 <section class="tband" aria-label="Selected key"><div class="tbin" id="tband"></div></section>
 <nav class="tsub" aria-label="Music theory sections"><div class="tsin"><button type="button" data-go="t-chords">Chords</button><button type="button" data-go="t-scale">Scale</button><button type="button" data-go="t-circle">Circle of fifths</button><button type="button" data-go="t-borrowed">Borrowed chords</button><button type="button" data-go="t-modes">Modes</button><button type="button" data-go="t-prog">Progressions</button></div></nav>
 <div class="tmain" id="tmain"></div>
@@ -1269,9 +1274,15 @@ function circle(){const C=170,ring=(r1,r2,i)=>{const a1=(-105+30*i)*Math.PI/180,
 /* ---------- render ---------- */
 function render(){REG=[];
  const root=keyRoot(K),L=letterOf(root),ivs=K.minor?MIN:MAJ,ns=spell(K.pc,L,ivs),dia=chordsOf(K.pc,L,ivs);
- const mk=(arr,mi)=>arr.map((n,p)=>{const k={pc:p,minor:mi},on=K.pc===p&&K.minor===mi;return `<button type="button" class="tkb${mi?' mi':''}" data-key="${p},${mi?1:0}" aria-pressed="${on}" aria-label="${n}${mi?' minor':' major'}">${n}${mi?'m':''}</button>`}).join('');
- document.getElementById('tk-maj').innerHTML=mk(MAJN,false);document.getElementById('tk-min').innerHTML=mk(MINN,true);
- document.getElementById('tband').innerHTML=`<div class="tbt"><h1>${esc(root)} ${K.minor?'minor':'major'}</h1><small>KEY</small><button type="button" class="tbtn" data-act="scale">▶ Play scale</button></div><div class="tdia" role="group" aria-label="Chords in this key">${dia.map(c=>`<button type="button" class="tdc" data-i="${reg(c)}" aria-label="Play ${esc(c.name)}, chord ${esc(c.rn)}"><b>${esc(c.name)}</b><small>${esc(c.rn)}</small></button>`).join('')}</div>`;
+ const mode=K.minor,names=mode?MINN:MAJN;
+ document.getElementById('tk-mode').innerHTML=`<button type="button" data-mode="0" aria-pressed="${!mode}">Major</button><button type="button" data-mode="1" aria-pressed="${mode}">Minor</button>`;
+ document.getElementById('tk-root').innerHTML=names.map((n,p)=>`<button type="button" class="tkb" data-key="${p},${mode?1:0}" aria-pressed="${K.pc===p}" aria-label="${n} ${mode?'minor':'major'}">${n}${mode?'<span>m</span>':''}</button>`).join('');
+ const relM=K.minor?md(K.pc+3):K.pc,relName=MAJN[relM],sig=spell(relM,letterOf(relName),MAJ).map(n=>n.name).filter(n=>n.length>1),
+  sharp=sig.length&&sig[0].includes('♯'),ord=sharp?'FCGDAEB':'BEADGCF',sigS=sig.slice().sort((x,y)=>ord.indexOf(x[0])-ord.indexOf(y[0])),
+  sigT=sig.length?`${sig.length} ${sharp?'sharp':'flat'}${sig.length>1?'s':''}: ${sigS.join(' ')}`:'No sharps or flats',
+  relK=K.minor?{pc:relM,minor:false}:{pc:md(K.pc+9),minor:true},
+  FN=['Tonic','Supertonic','Mediant','Subdominant','Dominant','Submediant',K.minor?'Subtonic':'Leading tone'];
+ document.getElementById('tband').innerHTML=`<div class="tbl"><p class="tbe">Key of</p><h1>${esc(root)} ${K.minor?'minor':'major'}</h1><p class="tbs"><span>${esc(sigT)}</span><span>Relative ${K.minor?'major':'minor'}: <button type="button" class="tlink" data-key="${relK.pc},${relK.minor?1:0}">${esc(keyLabel(relK))}</button></span></p><div class="tba"><button type="button" class="tbtn" data-act="scale">▶ Play scale</button><button type="button" class="tbtn" data-act="cad">▶ Play ${esc(dia[0].rn)}–${esc(dia[3].rn)}–${esc(dia[4].rn)}–${esc(dia[0].rn)}</button></div></div><div class="tdia" role="group" aria-label="Chords in this key">${dia.map((c,d)=>`<button type="button" class="tdc" data-i="${reg(c)}" aria-label="Play ${esc(c.name)}, ${FN[d]} chord ${esc(c.rn)}"><small class="tfn">${FN[d]}</small><b>${esc(c.name)}</b><i>${esc(c.rn)}</i></button>`).join('')}</div>`;
  const card=(c,i)=>`<button type="button" class="tch" data-i="${reg(c)}" aria-label="Play ${esc(c.name)} chord">${box(c,COL[i%7])}<span class="tcir"><b>${esc(c.name)}</b><small class="trn">${esc(c.rn)}</small></span></button>`;
  const majC=dia.map((c,i)=>[c,i]).filter(([c])=>c.q==='maj'||c.q==='aug'),minC=dia.map((c,i)=>[c,i]).filter(([c])=>c.q==='min'||c.q==='dim');
  // related keys
@@ -1290,9 +1301,9 @@ function render(){REG=[];
  // progressions
  const pm=MOD[pmode],pc=chordsOf(K.pc,L,pm.iv),pgs=(PROG[pmode]||[]).map((p,j)=>`<div class="tpg" data-pg="${j}"><button type="button" class="tplay" data-act="prog" data-v="${j}" aria-label="Play progression ${p.map(d=>pc[d].rn).join(' ')}">▶</button><div class="tchips">${p.map(d=>chip(pc[d])).join('')}</div></div>`).join('');
  document.getElementById('tmain').innerHTML=`
-<section class="tsec tchords" id="t-chords" aria-label="Chords in ${esc(root)} ${K.minor?'minor':'major'}">
- <div class="tpan light"><p class="tlab">Major chords</p><div class="tgrid">${majC.map(([c,i])=>card(c,i)).join('')}</div></div>
- <div class="tpan dark"><p class="tlab">Minor and diminished chords</p><div class="tgrid">${minC.map(([c,i])=>card(c,i)).join('')}</div></div>
+<section class="tsec tchords" id="t-chords" style="grid-template-columns:minmax(0,${majC.length}fr) minmax(0,${minC.length}fr)" aria-label="Chords in ${esc(root)} ${K.minor?'minor':'major'}">
+ <div class="tpan light"><p class="tlab">Major chords</p><div class="tgrid" style="--n:${majC.length}">${majC.map(([c,i])=>card(c,i)).join('')}</div></div>
+ <div class="tpan dark"><p class="tlab">Minor and diminished chords</p><div class="tgrid" style="--n:${minC.length}">${minC.map(([c,i])=>card(c,i)).join('')}</div></div>
 </section>
 <section class="tsec tcard" id="t-scale"><div class="thead"><div><p class="tk">Scale</p><h2>${esc(root)} ${K.minor?'natural minor':'major'}</h2></div><div class="tseg" role="group" aria-label="Show scale on"><button type="button" data-view="guitar" aria-pressed="${view==='guitar'}">Guitar</button><button type="button" data-view="piano" aria-pressed="${view==='piano'}">Piano</button></div></div>
   <p class="ti">${ns.map(n=>esc(n.name)).join(' · ')}. Tap any note to hear it. The filled notes are the root, ${esc(root)}.</p>
@@ -1322,16 +1333,24 @@ function render(){REG=[];
 </section>
 </div>`;
  window.__theoryState={K,ns:ns.map(n=>n.name),dia:dia.map(c=>c.name+' '+c.rn)};
+ spy();
 }
+let spyObs=null;
+function spy(){if(!('IntersectionObserver' in window))return;if(spyObs)spyObs.disconnect();const btns=[...T.querySelectorAll('[data-go]')];if(!btns.some(b=>b.hasAttribute('aria-current'))&&btns[0])btns[0].setAttribute('aria-current','true');
+ spyObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;btns.forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}})},{rootMargin:'-120px 0px -60% 0px'});
+ T.querySelectorAll('.tsec').forEach(el=>spyObs.observe(el))}
 function setKey(pc,minor){K={pc:md(pc),minor:!!minor};sset('key',K);pmode=K.minor?'aeolian':'ionian';tok++;render()}
 
 T.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){const el=document.getElementById(go.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+ const mb=e.target.closest('[data-mode]');if(mb){setKey(K.pc,mb.dataset.mode==='1');return}
  const k=e.target.closest('[data-key]');if(k){const[p,m]=k.dataset.key.split(',');setKey(+p,m==='1');return}
  const vw=e.target.closest('[data-view]');if(vw){view=vw.dataset.view;sset('tview',view);render();return}
  const pmb=e.target.closest('[data-pm]');if(pmb){pmode=pmb.dataset.pm;tok++;render();return}
  const act=e.target.closest('[data-act]');
  if(act&&act.dataset.act==='scale'){const r=keyRoot(K);playScale(spell(K.pc,letterOf(r),K.minor?MIN:MAJ));return}
+ if(act&&act.dataset.act==='cad'){const r=keyRoot(K),d=chordsOf(K.pc,letterOf(r),K.minor?MIN:MAJ),seq=[d[0],d[3],d[4],d[0]],cards=[...T.querySelectorAll('.tdc')],idx=[0,3,4,0],my=++tok;
+  seq.forEach((c,j)=>{strum(c,j*1.1);setTimeout(()=>{if(tok!==my)return;cards.forEach(x=>x.classList.remove('on'));cards[idx[j]].classList.add('on')},j*1100)});setTimeout(()=>{if(tok===my)cards.forEach(x=>x.classList.remove('on'))},seq.length*1100+300);return}
  if(act&&act.dataset.act==='prog'){const g=act.closest('.tpg'),btns=[...g.querySelectorAll('.tchip')],my=++tok;
   btns.forEach((b,j)=>{const ch=REG[+b.dataset.i];strum(ch,j*1.1);setTimeout(()=>{if(tok!==my)return;btns.forEach(x=>x.classList.remove('on'));b.classList.add('on')},j*1100)});
   setTimeout(()=>{if(tok===my)btns.forEach(x=>x.classList.remove('on'))},btns.length*1100+300);return}
