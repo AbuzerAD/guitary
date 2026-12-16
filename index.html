@@ -437,6 +437,87 @@ body.authed #gate{display:none}
 @media(max-width:1100px){.tcols{grid-template-columns:minmax(0,1fr)}.tbin{grid-template-columns:minmax(0,1fr)}.tdia{justify-content:start;grid-template-columns:repeat(7,84px)}}
 @media(max-width:900px){.tchords,.tcols{grid-template-columns:minmax(0,1fr)!important}.dark .tlab{text-align:left}}
 @media(max-width:600px){.tdia{grid-template-columns:repeat(4,minmax(0,1fr))}#theory .tdc{width:auto;min-height:92px}.tdc b{font-size:19px}.tkin{flex-wrap:wrap}.tkl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;overflow:visible}#theory .tkb{min-width:0;padding:0}.tgrid{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.trow{grid-template-columns:minmax(0,1fr)}.tmode{grid-template-columns:28px minmax(0,1fr)}.tmode .tchips{grid-column:1/-1}.tsub{top:56px}}
+
+/* ---- theory layout v2: sticky sidebar + content column ---- */
+.tlay{max-width:none;margin:0;padding:24px max(16px,3vw) 56px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.tside{position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;background:var(--p-surface);border-radius:var(--p-r-300);box-shadow:var(--p-bevel);display:flex;flex-direction:column;overscroll-behavior:contain}
+.tlay .tmain{max-width:none;margin:0;padding:0}
+.tlay .tkeys{background:none;border-bottom:1px solid var(--p-border)}
+.tlay .tkin{max-width:none;margin:0;padding:16px;flex-direction:column;align-items:stretch;gap:10px}
+.tlay .tmm{display:flex}
+#theory .tlay .tmm button{flex:1}
+.tlay .tkl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible;padding:0}
+#theory .tlay .tkb{min-width:0;padding:0;height:38px;min-height:38px;background:var(--p-surface-2,#F7F7F7)}
+#theory .tlay .tkb[aria-pressed=true]{background:var(--t);color:#FFF}
+.tlay .tband{background:none;color:var(--p-text)}
+.tlay .tbin{max-width:none;margin:0;padding:16px;display:block;border-bottom:1px solid var(--p-border)}
+.tlay .tbe{font-size:12px;color:var(--t);opacity:1}
+.tlay .tbl h1{font:750 34px/1.05 var(--p-font);letter-spacing:-.8px;text-transform:none;margin:2px 0 8px}
+.tlay .tbs{flex-direction:column;gap:2px;font-size:13px;color:var(--p-text-2);margin:0 0 12px}
+#theory .tlay .tlink{color:var(--t)}
+#theory .tlay .tbtn{min-height:34px;font-size:13px;padding:0 12px;background:var(--t-soft);color:var(--t-ink);box-shadow:none}
+#theory .tlay .tbtn:hover{background:var(--t);color:#FFF}
+.tlay .tdia{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+#theory .tlay .tdc{width:auto;min-height:72px;padding:6px 2px;background:var(--p-surface);color:var(--p-text);box-shadow:inset 0 0 0 1px var(--p-border)}
+#theory .tlay .tdc:hover,#theory .tlay .tdc.on{background:var(--t);color:#FFF;box-shadow:none}
+.tlay .tdc b{font-size:17px}
+.tlay .tdc .tfn{font-size:9px}
+.tlay .tsub{position:static;background:none;border:0}
+.tsh{margin:0;padding:14px 16px 4px;font-size:12px;font-weight:650;color:var(--p-text-2)}
+.tlay .tsin{max-width:none;margin:0;padding:4px 8px 12px;flex-direction:column;gap:2px;overflow:visible}
+#theory .tlay .tsin button{justify-content:flex-start;text-align:left;border-radius:var(--p-r-200);min-height:36px;width:100%}
+#theory .tlay .tsin button[aria-current]{background:var(--t-soft);color:var(--t-ink);font-weight:650}
+.tlay .tsec{scroll-margin-top:72px}
+.tlay .tcols{grid-template-columns:minmax(0,1fr)}
+.tlay .tcols{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:900px){
+ .tlay{display:block;padding:0 0 48px}
+ .tside{display:contents}
+ .tlay .tkeys{background:var(--p-surface)}
+ .tlay .tkin{padding:12px 16px}
+ .tlay .tkl{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tlay .tband{background:var(--p-surface)}
+ .tlay .tsub{position:sticky;top:56px;z-index:4;background:var(--p-bg);border-bottom:1px solid var(--p-border)}
+ .tsh{display:none}
+ .tlay .tsin{flex-direction:row;overflow-x:auto;padding:8px 16px}
+ #theory .tlay .tsin button{width:auto;flex:none;border-radius:999px}
+ .tlay .tmain{padding:16px 16px 0;display:grid;gap:16px}
+ .tlay .tsec{scroll-margin-top:112px}
+}
+
+/* wheel as key picker */
+.tlay .tkin{padding:16px 16px 12px}
+.tlay .tcof{max-width:288px}
+.tcof path:focus-visible{outline:none;stroke:var(--t-ink);stroke-width:3}
+.twh{display:flex;justify-content:center;gap:16px;margin:4px 0 0;font-size:12px;color:var(--p-text-2)}
+.twh span{display:inline-flex;align-items:center;gap:6px}
+.twh i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.twm{background:var(--p-surface-2,#F7F7F7);box-shadow:inset 0 0 0 1px var(--p-border-hover,#ccc)}
+.twn{background:#E3E3E3}
+.twt{margin:2px 0 0;text-align:center;font-size:12px;color:var(--p-text-2)}
+@media(max-width:900px){.tlay .tcof{max-width:300px}}
+
+/* modes, borrowed chords, progressions: each item is a card, 2 per row */
+.tlay #t-modes,.tlay #t-borrowed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.tlay #t-modes>:not(.tmode),.tlay #t-borrowed>:not(.trow){grid-column:1/-1}
+.tlay #t-modes>p.ti,.tlay #t-borrowed>p.ti{margin-bottom:4px}
+.tlay .tmode,.tlay #t-borrowed .trow,.tlay #t-prog .trow{border-top:0;padding:14px;border-radius:var(--p-r-300);background:var(--p-surface-2,#F7F7F7);box-shadow:inset 0 0 0 1px var(--p-border-2);align-content:start}
+.tlay .tmode{grid-template-columns:28px minmax(0,1fr);align-items:center}
+.tlay .tmode .tchips,.tlay .trow .tchips{grid-column:1/-1}
+.tlay #t-borrowed .trow,.tlay #t-prog .trow{grid-template-columns:minmax(0,1fr)}
+.tlay .tchips{gap:8px 4px}
+.tlay .tpgs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tlay #t-prog .trow{margin-top:4px}
+@media(max-width:620px){.tlay #t-modes,.tlay #t-borrowed,.tlay .tpgs{grid-template-columns:minmax(0,1fr)}}
+
+/* related keys as normal buttons */
+.trel{gap:8px}
+#theory .trk{width:auto;height:auto;min-height:44px;padding:0 14px 0 12px;border-radius:var(--p-r-200);background:var(--p-surface);box-shadow:var(--p-bevel,inset 0 0 0 1px var(--p-border));flex-direction:row;gap:8px;line-height:1.2}
+#theory .trk::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rc);flex:none}
+#theory .trk:hover{background:var(--p-surface-2)}
+#theory .trk:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.trk b{font-size:15px}
+.trk span{font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;max-width:none;color:var(--p-text-2)}
 </style>
 </head>
 <body>
@@ -454,11 +535,13 @@ body.authed #gate{display:none}
 <header class="top"><div class="tin"><a class="logo" href="#lessons" aria-label="Guitary, go to lessons"><svg class="full" viewBox="0 0 317 100" role="img" aria-label="Guitary"><g transform="translate(0 8) scale(.84)"><rect width="100" height="100" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2.4"/><g stroke-linecap="round" fill="none"><line x1="18" y1="30" x2="82" y2="30" stroke="#FFFFFF" stroke-width="3"/><path d="M18 50Q26 36 34 50T50 50T66 50T82 50" stroke="#FFBE0B" stroke-width="5"/><line x1="18" y1="70" x2="82" y2="70" stroke="#FFFFFF" stroke-width="3"/></g></g><text x="100" y="70" font-family="Sora, 'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="58" letter-spacing="-1.5" fill="#FFFFFF">Guitary</text></svg><svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Guitary"><rect x="1.5" y="1.5" width="97" height="97" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="3"/><g stroke-linecap="round" fill="none"><line x1="18" y1="30" x2="82" y2="30" stroke="#FFFFFF" stroke-width="3"/><path d="M18 50Q26 36 34 50T50 50T66 50T82 50" stroke="#FFBE0B" stroke-width="5"/><line x1="18" y1="70" x2="82" y2="70" stroke="#FFFFFF" stroke-width="3"/></g></svg></a><nav id="main-nav" aria-label="Main"><a href="#lessons" data-v="l" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.6C8.4 4.4 5.9 3.9 2.8 4.1v11.2c3.1-.2 5.6.3 7.2 1.5 1.6-1.2 4.1-1.7 7.2-1.5V4.1c-3.1-.2-5.6.3-7.2 1.5zM10 5.6v11.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Lessons</span></a><a href="#practice" data-v="p"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 15.5V4.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.5" cy="13.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="nl-l">Practice tools</span><span class="nl-s">Practice</span></a><a href="#theory" data-v="t"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v4.9M10 12.6v4.9M2.5 10h4.9M12.6 10h4.9" stroke="currentColor" stroke-width="1.6"/></svg><span class="nl-l">Music theory</span><span class="nl-s">Theory</span></a></nav><div id="tprog" class="tprog" title="Course progress"></div><details class="umenu" id="umenu" hidden><summary aria-label="Account"><span class="avatar" id="uav"></span></summary><div class="upop"><b id="uname"></b><span id="umail"></span><span class="sync" id="usync">Progress saved to your account</span><button type="button" id="signout">Sign out</button></div></details></div></header>
 <div id="app"><main><h1>Guitar lessons</h1><p>Loading…</p></main></div>
 <div id="theory" hidden>
-<div class="tkeys"><div class="tkin"><div class="tseg tmm" id="tk-mode" role="group" aria-label="Major or minor"></div><div class="tkl" id="tk-root" role="group" aria-label="Root note"></div></div></div>
+<div class="tlay"><aside class="tside" aria-label="Key and sections">
+<div class="tkeys"><div class="tkin" id="tk-wheel" role="group" aria-label="Choose a key on the circle of fifths"></div></div>
 <section class="tband" aria-label="Selected key"><div class="tbin" id="tband"></div></section>
-<nav class="tsub" aria-label="Music theory sections"><div class="tsin"><button type="button" data-go="t-chords">Chords</button><button type="button" data-go="t-scale">Scale</button><button type="button" data-go="t-circle">Circle of fifths</button><button type="button" data-go="t-borrowed">Borrowed chords</button><button type="button" data-go="t-modes">Modes</button><button type="button" data-go="t-prog">Progressions</button></div></nav>
+<nav class="tsub" aria-label="Music theory sections"><p class="tsh">Sections</p><div class="tsin"><button type="button" data-go="t-chords">Chords</button><button type="button" data-go="t-scale">Scale</button><button type="button" data-go="t-borrowed">Borrowed chords</button><button type="button" data-go="t-modes">Modes</button><button type="button" data-go="t-prog">Progressions</button></div></nav>
+</aside>
 <div class="tmain" id="tmain"></div>
-</div>
+</div></div>
 <div id="practice" hidden><main class="pmain">
 <div class="phead"><h1>Practice tools</h1><div class="row" style="margin:0"><span class="lbl">Note names</span><button id="acc" type="button">♯ sharps</button></div></div>
 <nav id="tabs" class="scroll" aria-label="Practice tools"></nav>
@@ -1363,7 +1446,7 @@ function circle(){const C=170,ring=(r1,r2,i)=>{const a1=(-105+30*i)*Math.PI/180,
  if(K.minor){near.add('m'+md(K.pc+5));near.add('m'+md(K.pc+7));near.add('M'+md(K.pc+3))}else{near.add('M'+md(K.pc+5));near.add('M'+md(K.pc+7));near.add('m'+md(K.pc+9))}
  let h=`<svg class="tcof" viewBox="0 0 340 340" role="img" aria-label="Circle of fifths. ${esc(keyLabel(K))} is selected.">`;
  order.forEach((p,i)=>{const mp=md(p+9),aM=!K.minor&&K.pc===p,am=K.minor&&K.pc===mp;
-  h+=`<path d="${ring(108,160,i)}" class="ma${aM?' act':near.has('M'+p)?' near':''}" data-key="${p},0"><title>${MAJN[p]} major</title></path><path d="${ring(64,108,i)}" class="mi${am?' act':near.has('m'+mp)?' near':''}" data-key="${mp},1"><title>${MINN[mp]} minor</title></path>`;
+  h+=`<path d="${ring(108,160,i)}" class="ma${aM?' act':near.has('M'+p)?' near':''}" data-key="${p},0" tabindex="0" role="button" aria-pressed="${aM}" aria-label="${MAJN[p]} major"><title>${MAJN[p]} major</title></path><path d="${ring(64,108,i)}" class="mi${am?' act':near.has('m'+mp)?' near':''}" data-key="${mp},1" tabindex="0" role="button" aria-pressed="${am}" aria-label="${MINN[mp]} minor"><title>${MINN[mp]} minor</title></path>`;
   const [x1,y1]=tp(134,i),[x2,y2]=tp(86,i);h+=`<text x="${x1}" y="${+y1+5}" class="${aM?'act':''}">${MAJN[p]}</text><text x="${x2}" y="${+y2+4}" class="sm${am?' act':''}">${MINN[mp]}m</text>`});
  return h+`<text x="${C}" y="${C+4}" class="ctr">${esc(keyLabel(K))}</text><text x="${C}" y="${C+22}" class="ctr2">${K.minor?'minor':'major'} key</text></svg>`}
 
@@ -1371,14 +1454,14 @@ function circle(){const C=170,ring=(r1,r2,i)=>{const a1=(-105+30*i)*Math.PI/180,
 function render(){REG=[];
  const root=keyRoot(K),L=letterOf(root),ivs=K.minor?MIN:MAJ,ns=spell(K.pc,L,ivs),dia=chordsOf(K.pc,L,ivs);
  const mode=K.minor,names=mode?MINN:MAJN;
- document.getElementById('tk-mode').innerHTML=`<button type="button" data-mode="0" aria-pressed="${!mode}">Major</button><button type="button" data-mode="1" aria-pressed="${mode}">Minor</button>`;
- document.getElementById('tk-root').innerHTML=names.map((n,p)=>`<button type="button" class="tkb" data-key="${p},${mode?1:0}" aria-pressed="${K.pc===p}" aria-label="${n} ${mode?'minor':'major'}">${n}${mode?'<span>m</span>':''}</button>`).join('');
+ document.getElementById('tk-wheel').innerHTML=circle()+`<p class="twh"><span><i class="twm"></i>Major keys</span><span><i class="twn"></i>Minor keys</span></p><p class="twt">Neighbours share six of their seven notes.</p>`;
+
  const relM=K.minor?md(K.pc+3):K.pc,relName=MAJN[relM],sig=spell(relM,letterOf(relName),MAJ).map(n=>n.name).filter(n=>n.length>1),
   sharp=sig.length&&sig[0].includes('♯'),ord=sharp?'FCGDAEB':'BEADGCF',sigS=sig.slice().sort((x,y)=>ord.indexOf(x[0])-ord.indexOf(y[0])),
   sigT=sig.length?`${sig.length} ${sharp?'sharp':'flat'}${sig.length>1?'s':''}: ${sigS.join(' ')}`:'No sharps or flats',
-  relK=K.minor?{pc:relM,minor:false}:{pc:md(K.pc+9),minor:true},
+  relK=K.minor?{pc:relM,minor:false}:{pc:md(K.pc+9),minor:true},relN=K.minor?relName:spell(K.pc,L,MAJ)[5].name+'m',
   FN=['Tonic','Supertonic','Mediant','Subdominant','Dominant','Submediant',K.minor?'Subtonic':'Leading tone'];
- document.getElementById('tband').innerHTML=`<div class="tbl"><p class="tbe">Key of</p><h1>${esc(root)} ${K.minor?'minor':'major'}</h1><p class="tbs"><span>${esc(sigT)}</span><span>Relative ${K.minor?'major':'minor'}: <button type="button" class="tlink" data-key="${relK.pc},${relK.minor?1:0}">${esc(keyLabel(relK))}</button></span></p><div class="tba"><button type="button" class="tbtn" data-act="scale">▶ Play scale</button><button type="button" class="tbtn" data-act="cad">▶ Play ${esc(dia[0].rn)}–${esc(dia[3].rn)}–${esc(dia[4].rn)}–${esc(dia[0].rn)}</button></div></div><div class="tdia" role="group" aria-label="Chords in this key">${dia.map((c,d)=>`<button type="button" class="tdc" data-i="${reg(c)}" aria-label="Play ${esc(c.name)}, ${FN[d]} chord ${esc(c.rn)}"><small class="tfn">${FN[d]}</small><b>${esc(c.name)}</b><i>${esc(c.rn)}</i></button>`).join('')}</div>`;
+ document.getElementById('tband').innerHTML=`<div class="tbl"><p class="tbe">Key of</p><h1>${esc(root)} ${K.minor?'minor':'major'}</h1><p class="tbs"><span>${esc(sigT)}</span><span>Relative ${K.minor?'major':'minor'}: <button type="button" class="tlink" data-key="${relK.pc},${relK.minor?1:0}">${esc(relN)}</button></span></p><div class="tba"><button type="button" class="tbtn" data-act="scale">▶ Play scale</button><button type="button" class="tbtn" data-act="cad">▶ Play ${esc(dia[0].rn)}–${esc(dia[3].rn)}–${esc(dia[4].rn)}–${esc(dia[0].rn)}</button></div></div><div class="tdia" role="group" aria-label="Chords in this key">${dia.map((c,d)=>`<button type="button" class="tdc" data-i="${reg(c)}" aria-label="Play ${esc(c.name)}, ${FN[d]} chord ${esc(c.rn)}"><small class="tfn">${FN[d]}</small><b>${esc(c.name)}</b><i>${esc(c.rn)}</i></button>`).join('')}</div>`;
  const card=(c,i)=>`<button type="button" class="tch" data-i="${reg(c)}" aria-label="Play ${esc(c.name)} chord">${box(c,COL[i%7])}<span class="tcir"><b>${esc(c.name)}</b><small class="trn">${esc(c.rn)}</small></span></button>`;
  const majC=dia.map((c,i)=>[c,i]).filter(([c])=>c.q==='maj'||c.q==='aug'),minC=dia.map((c,i)=>[c,i]).filter(([c])=>c.q==='min'||c.q==='dim');
  // related keys
@@ -1409,7 +1492,6 @@ function render(){REG=[];
   <div class="scroll"><table class="tint"><tr>${INT.map(i=>`<th>${i[0]}</th>`).join('')}</tr><tr>${INT.map(i=>`<td>${i[1]}</td>`).join('')}</tr><tr>${intNotes.map(n=>`<td>${esc(n)}</td>`).join('')}</tr></table></div>
  </section>
 <div class="tcols">
- <section class="tsec tcard" id="t-circle"><p class="tk">Circle of fifths</p><h2>Neighbours share notes</h2><p class="ti">Keys next to each other on the circle share six of their seven notes. Light purple shows the keys closest to ${esc(keyLabel(K))}. Tap any key to switch.</p>${circle()}</section>
  <section class="tsec tcard" id="t-borrowed"><p class="tk">Beyond the key</p><h2>Borrowed chords</h2><p class="ti">Chords from outside the key that still sound good in it. Tap any chord to hear it.</p>
   <div class="trow"><div><b>Chords in the key</b><span>The seven home chords</span></div><div class="tchips">${dia.map(c=>chip(c)).join('')}</div></div>
   <div class="trow"><div><b>Secondary dominants</b><span>A dominant 7th that leads strongly to each chord</span></div><div class="tchips">${sec.map(c=>chip(c)).join('')}</div></div>
@@ -1433,10 +1515,11 @@ function render(){REG=[];
 }
 let spyObs=null;
 function spy(){if(!('IntersectionObserver' in window))return;if(spyObs)spyObs.disconnect();const btns=[...T.querySelectorAll('[data-go]')];if(!btns.some(b=>b.hasAttribute('aria-current'))&&btns[0])btns[0].setAttribute('aria-current','true');
- spyObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;btns.forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}})},{rootMargin:'-120px 0px -60% 0px'});
+ spyObs=new IntersectionObserver(es=>{if(scrollY<40){btns.forEach((b,i)=>i?b.removeAttribute('aria-current'):b.setAttribute('aria-current','true'));return}es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;btns.forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}})},{rootMargin:'-120px 0px -60% 0px'});
  T.querySelectorAll('.tsec').forEach(el=>spyObs.observe(el))}
 function setKey(pc,minor){K={pc:md(pc),minor:!!minor};sset('key',K);pmode=K.minor?'aeolian':'ionian';tok++;render()}
 
+T.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tcof path[data-key]')){e.preventDefault();const[p,m]=e.target.dataset.key.split(',');setKey(+p,m==='1');const nb=T.querySelector(`.tcof path[data-key="${p},${m}"]`);if(nb)nb.focus()}});
 T.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){const el=document.getElementById(go.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
  const mb=e.target.closest('[data-mode]');if(mb){setKey(K.pc,mb.dataset.mode==='1');return}
